@@ -306,7 +306,7 @@ function App() {
             Un projet en tete? Parlons-en.
           </h2>
           <p className="mt-3 max-w-2xl text-sm font-medium sm:text-base">
-            Ce formulaire envoie ton message directement dans ma boite mail via Web3Forms.
+            Decris ton besoin en quelques lignes pour que je te reponde rapidement.
           </p>
         </motion.div>
 
