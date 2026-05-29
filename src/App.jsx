@@ -41,6 +41,8 @@ const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
 
 function App() {
+  const currentYear = new Date().getFullYear()
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -459,6 +461,75 @@ function App() {
             </div>
         </motion.form>
       </motion.section>
+
+      <motion.footer
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.45, ease: 'easeOut' }}
+        aria-label="Pied de page"
+        className="w-full border-4 border-[#111111] bg-[#fff9f0] p-6 shadow-[10px_10px_0_#111111] sm:p-8"
+      >
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-2xl font-black leading-tight">Candide Malale</p>
+            <p className="mt-2 text-sm font-medium sm:text-base">Frontend Developer & UI/UX Designer</p>
+          </div>
+
+          <ul className="flex flex-wrap gap-2">
+            <li>
+              <a
+                href="mailto:cnddkhb432@gmail.com"
+                className="inline-flex border-2 border-[#111111] bg-[#ffd60a] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] transition-transform duration-150 hover:-translate-y-1"
+              >
+                Email
+              </a>
+            </li>
+            <li>
+              <a
+                href="tel:+243988052705"
+                className="inline-flex border-2 border-[#111111] bg-[#ff5d5d] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] transition-transform duration-150 hover:-translate-y-1"
+              >
+                0988052705
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/Cndd-k2"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex border-2 border-[#111111] bg-[#3a86ff] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] transition-transform duration-150 hover:-translate-y-1"
+              >
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/candide-malale-5b7058259/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex border-2 border-[#111111] bg-[#fff9f0] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] transition-transform duration-150 hover:-translate-y-1"
+              >
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a
+                href="/cv/CV_2026-05-29_Candide_Kihumba.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex border-2 border-[#111111] bg-[#ffd60a] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] transition-transform duration-150 hover:-translate-y-1"
+              >
+                CV
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <p className="mt-5 border-t-2 border-[#111111] pt-4 text-xs font-medium uppercase tracking-[0.06em]">
+          © {currentYear} Candide Malale. Tous droits réservés.
+        </p>
+      </motion.footer>
     </main>
   )
 }
