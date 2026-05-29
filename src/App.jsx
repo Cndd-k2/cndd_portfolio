@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 
 const popIn = {
@@ -35,7 +36,82 @@ const projects = [
   },
 ]
 
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
+
 function App() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: '',
+  })
+  const [submitState, setSubmitState] = useState({
+    loading: false,
+    type: '',
+    message: '',
+  })
+
+  const handleChange = (event) => {
+    const { name, value } = event.target
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }))
+  }
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+
+    if (!WEB3FORMS_KEY) {
+      setSubmitState({
+        loading: false,
+        type: 'error',
+        message:
+          'Configuration manquante: ajoute VITE_WEB3FORMS_ACCESS_KEY dans ton environnement.',
+      })
+      return
+    }
+
+    setSubmitState({ loading: true, type: '', message: '' })
+
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: 'Nouveau message portfolio',
+          from_name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          botcheck: '',
+        }),
+      })
+
+      const result = await response.json()
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "L'envoi du message a echoue.")
+      }
+
+      setSubmitState({
+        loading: false,
+        type: 'success',
+        message: 'Message envoye avec succes. Je te reponds vite.',
+      })
+      setFormData({ name: '', email: '', message: '' })
+    } catch (error) {
+      setSubmitState({
+        loading: false,
+        type: 'error',
+        message: error.message || "L'envoi du message a echoue.",
+      })
+    }
+  }
+
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-5 py-12 sm:px-8 md:gap-10 md:px-10 md:py-16">
       <motion.section
@@ -209,7 +285,100 @@ function App() {
         </div>
       </motion.section>
 
-      <div id="contact" className="sr-only" />
+      <motion.section
+        id="contact"
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ staggerChildren: 0.1, delayChildren: 0.05 }}
+        aria-label="Formulaire de contact"
+        className="w-full border-4 border-[#111111] bg-[#fff9f0] p-6 shadow-[10px_10px_0_#111111] sm:p-8 md:p-10"
+      >
+        <motion.div
+          variants={popIn}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="mb-8"
+        >
+          <p className="inline-block border-2 border-[#111111] bg-[#ff5d5d] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] sm:text-sm">
+            Contact
+          </p>
+          <h2 className="mt-3 text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
+            Un projet en tete? Parlons-en.
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm font-medium sm:text-base">
+            Ce formulaire envoie ton message directement dans ma boite mail via Web3Forms.
+          </p>
+        </motion.div>
+
+        <motion.form
+          variants={popIn}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          onSubmit={handleSubmit}
+          className="grid gap-4 md:grid-cols-2"
+        >
+          <label className="flex flex-col gap-2 text-sm font-bold uppercase tracking-[0.06em]">
+            Nom
+            <input
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+              autoComplete="name"
+              className="border-[3px] border-[#111111] bg-[#fff9f0] px-3 py-3 text-base font-medium normal-case outline-none transition-transform duration-150 focus:-translate-y-1"
+              placeholder="Ton nom"
+            />
+          </label>
+
+          <label className="flex flex-col gap-2 text-sm font-bold uppercase tracking-[0.06em]">
+            Email
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+              autoComplete="email"
+              className="border-[3px] border-[#111111] bg-[#fff9f0] px-3 py-3 text-base font-medium normal-case outline-none transition-transform duration-150 focus:-translate-y-1"
+              placeholder="ton@email.com"
+            />
+          </label>
+
+          <label className="md:col-span-2 flex flex-col gap-2 text-sm font-bold uppercase tracking-[0.06em]">
+            Message
+            <textarea
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              required
+              rows={6}
+              className="resize-y border-[3px] border-[#111111] bg-[#fff9f0] px-3 py-3 text-base font-medium normal-case outline-none transition-transform duration-150 focus:-translate-y-1"
+              placeholder="Dis-moi ton besoin, le contexte et le delai."
+            />
+          </label>
+
+          <input type="hidden" name="botcheck" value="" />
+
+          <div className="md:col-span-2 flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              disabled={submitState.loading}
+              className="border-[3px] border-[#111111] bg-[#ffd60a] px-5 py-3 text-sm font-black uppercase tracking-[0.06em] transition-transform duration-150 hover:-translate-y-1 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {submitState.loading ? 'Envoi en cours...' : 'Envoyer le message'}
+            </button>
+
+            {submitState.message && (
+              <p
+                className={`border-2 border-[#111111] px-3 py-2 text-sm font-semibold ${
+                  submitState.type === 'success' ? 'bg-[#3a86ff]' : 'bg-[#ff5d5d]'
+                }`}
+              >
+                {submitState.message}
+              </p>
+            )}
+          </div>
+        </motion.form>
+      </motion.section>
     </main>
   )
 }
