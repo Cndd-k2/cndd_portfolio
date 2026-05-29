@@ -390,74 +390,114 @@ function App() {
           </p>
         </motion.div>
 
-        <motion.form
-          variants={popIn}
-          transition={{ duration: 0.45, ease: 'easeOut' }}
-          onSubmit={handleSubmit}
-          className="grid gap-4 md:grid-cols-2"
-        >
-          <label className="flex flex-col gap-2 text-sm font-bold uppercase tracking-[0.06em]">
-            Nom
-            <input
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-              autoComplete="name"
-              className="border-[3px] border-[#111111] bg-[#fff9f0] px-3 py-3 text-base font-medium normal-case outline-none transition-transform duration-150 focus:-translate-y-1"
-              placeholder="Ton nom"
-            />
-          </label>
+        <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
+          <motion.aside
+            variants={popIn}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="border-[3px] border-[#111111] bg-[#fff9f0] p-5 shadow-[7px_7px_0_#111111]"
+            aria-label="Coordonnées"
+          >
+            <h3 className="text-2xl font-black leading-tight">Coordonnées</h3>
+            <p className="mt-3 text-sm font-medium sm:text-base">
+              Tu peux me contacter directement via le formulaire ou mes liens ci-dessous.
+            </p>
 
-          <label className="flex flex-col gap-2 text-sm font-bold uppercase tracking-[0.06em]">
-            Email
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              autoComplete="email"
-              className="border-[3px] border-[#111111] bg-[#fff9f0] px-3 py-3 text-base font-medium normal-case outline-none transition-transform duration-150 focus:-translate-y-1"
-              placeholder="ton@email.com"
-            />
-          </label>
+            <ul className="mt-5 grid gap-3">
+              <li className="border-2 border-[#111111] bg-[#ffd60a] px-3 py-2 text-sm font-semibold">
+                Email: via formulaire ci-contre
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Cndd-k2"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex w-full border-2 border-[#111111] bg-[#3a86ff] px-3 py-2 text-sm font-semibold transition-transform duration-150 hover:-translate-y-1"
+                >
+                  GitHub: Cndd-k2
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/cv/CV_2026-05-29_Candide_Kihumba.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex w-full border-2 border-[#111111] bg-[#ff5d5d] px-3 py-2 text-sm font-semibold transition-transform duration-150 hover:-translate-y-1"
+                >
+                  Voir mon CV
+                </a>
+              </li>
+            </ul>
+          </motion.aside>
 
-          <label className="md:col-span-2 flex flex-col gap-2 text-sm font-bold uppercase tracking-[0.06em]">
-            Message
-            <textarea
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              required
-              rows={6}
-              className="resize-y border-[3px] border-[#111111] bg-[#fff9f0] px-3 py-3 text-base font-medium normal-case outline-none transition-transform duration-150 focus:-translate-y-1"
-              placeholder="Dis-moi ton besoin, le contexte et le delai."
-            />
-          </label>
+          <motion.form
+            variants={popIn}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            onSubmit={handleSubmit}
+            className="grid gap-4 md:grid-cols-2"
+          >
+            <label className="flex flex-col gap-2 text-sm font-bold uppercase tracking-[0.06em]">
+              Nom
+              <input
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                autoComplete="name"
+                className="border-[3px] border-[#111111] bg-[#fff9f0] px-3 py-3 text-base font-medium normal-case outline-none transition-transform duration-150 focus:-translate-y-1"
+                placeholder="Ton nom"
+              />
+            </label>
 
-          <input type="hidden" name="botcheck" value="" />
+            <label className="flex flex-col gap-2 text-sm font-bold uppercase tracking-[0.06em]">
+              Email
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                autoComplete="email"
+                className="border-[3px] border-[#111111] bg-[#fff9f0] px-3 py-3 text-base font-medium normal-case outline-none transition-transform duration-150 focus:-translate-y-1"
+                placeholder="ton@email.com"
+              />
+            </label>
 
-          <div className="md:col-span-2 flex flex-wrap items-center gap-3">
-            <button
-              type="submit"
-              disabled={submitState.loading}
-              className="border-[3px] border-[#111111] bg-[#ffd60a] px-5 py-3 text-sm font-black uppercase tracking-[0.06em] transition-transform duration-150 hover:-translate-y-1 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {submitState.loading ? 'Envoi en cours...' : 'Envoyer le message'}
-            </button>
+            <label className="md:col-span-2 flex flex-col gap-2 text-sm font-bold uppercase tracking-[0.06em]">
+              Message
+              <textarea
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                required
+                rows={6}
+                className="resize-y border-[3px] border-[#111111] bg-[#fff9f0] px-3 py-3 text-base font-medium normal-case outline-none transition-transform duration-150 focus:-translate-y-1"
+                placeholder="Dis-moi ton besoin, le contexte et le delai."
+              />
+            </label>
 
-            {submitState.message && (
-              <p
-                className={`border-2 border-[#111111] px-3 py-2 text-sm font-semibold ${
-                  submitState.type === 'success' ? 'bg-[#3a86ff]' : 'bg-[#ff5d5d]'
-                }`}
+            <input type="hidden" name="botcheck" value="" />
+
+            <div className="md:col-span-2 flex flex-wrap items-center gap-3">
+              <button
+                type="submit"
+                disabled={submitState.loading}
+                className="border-[3px] border-[#111111] bg-[#ffd60a] px-5 py-3 text-sm font-black uppercase tracking-[0.06em] transition-transform duration-150 hover:-translate-y-1 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {submitState.message}
-              </p>
-            )}
-          </div>
-        </motion.form>
+                {submitState.loading ? 'Envoi en cours...' : 'Envoyer le message'}
+              </button>
+
+              {submitState.message && (
+                <p
+                  className={`border-2 border-[#111111] px-3 py-2 text-sm font-semibold ${
+                    submitState.type === 'success' ? 'bg-[#3a86ff]' : 'bg-[#ff5d5d]'
+                  }`}
+                >
+                  {submitState.message}
+                </p>
+              )}
+            </div>
+          </motion.form>
+        </div>
       </motion.section>
     </main>
   )
