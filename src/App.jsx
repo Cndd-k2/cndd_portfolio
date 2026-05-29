@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 
 const popIn = {
@@ -6,43 +6,217 @@ const popIn = {
   show: { opacity: 1, y: 0 },
 }
 
-const projects = [
+const projectLinks = [
   {
-    title: 'Sekisa ye lelo',
-    summary:
-      'Une plateforme pour faire des dons à une œuvre de charité pour les enfants défavorisés.',
-    stack: ['Design UI/UX', 'Base de données', 'Projet de groupe'],
-    codeLabel: 'Design',
-    color: 'bg-[#ffd60a]',
+    color: 'bg-[#ffd60a] dark:bg-[#e2b500]',
     liveUrl: 'https://sekisa-biso-lelo-web-site.vercel.app',
     codeUrl: 'https://www.figma.com/design/JzsO2TlOB4scTWwluJbEMi/sekisa-ye-lelo',
   },
   {
-    title: 'Twitter Clone',
-    summary:
-      "Réplique fonctionnelle de l'application Twitter avec un flux social interactif.",
-    stack: ['AdonisJS', 'PostgreSQL', 'Frontend Web'],
-    color: 'bg-[#ff5d5d]',
+    color: 'bg-[#ff5d5d] dark:bg-[#d14f4f]',
     liveUrl: 'https://capstone-x-clone-adonis-cndd-k2-production-fb57.up.railway.app/',
     codeUrl: 'https://github.com/kadea-academy-learners/capstone-x-clone-adonis-Cndd-k2.git',
   },
   {
-    title: 'Ancien portfolio (V1)',
-    summary:
-      "Première version de mon portfolio personnel, utilisée comme base d'évolution vers une direction visuelle plus affirmée.",
-    stack: ['HTML/CSS', 'JavaScript', 'Portfolio'],
-    color: 'bg-[#3a86ff]',
+    color: 'bg-[#3a86ff] dark:bg-[#2f6ccf]',
     liveUrl: 'https://cndd-k2.github.io/my-portfolio/',
     codeUrl: 'https://github.com/Cndd-k2/my-portfolio.git',
   },
 ]
 
+const translations = {
+  fr: {
+    langLabel: 'Langue',
+    nav: {
+      home: 'Accueil',
+      about: 'À propos',
+      projects: 'Projets',
+      contact: 'Contact',
+      menu: 'Menu',
+      close: 'Fermer',
+    },
+    theme: {
+      light: 'Jour',
+      dark: 'Nuit',
+      toggleToDark: 'Passer en mode nuit',
+      toggleToLight: 'Passer en mode jour',
+    },
+    hero: {
+      intro: 'Mon nom est...',
+      name: 'Candide Malale',
+      subtitle:
+        'Développeur Frontend et UI/UX designer, je crée des expériences web modernes, claires et impactantes pour des marques et des produits ambitieux.',
+      cv: 'Voir mon CV',
+      contact: 'Me contacter',
+      chips: ['React + Vite', 'Tailwind CSS', 'Framer Motion'],
+      quick: [
+        { label: 'Rôle', value: 'Frontend & UI/UX' },
+        { label: 'Focus', value: 'Performance, clarté, impact' },
+        { label: 'Disponibilité', value: 'Freelance & CDI' },
+      ],
+    },
+    about: {
+      tag: 'À propos',
+      title: 'Je conçois des interfaces utiles, lisibles et distinctives.',
+      side:
+        'Une section unique pour comprendre qui je suis et les technologies que je maîtrise.',
+      p1: 'Je suis une créative passionnée par la communication, le digital et les projets à impact humain. À travers le développement web, le design sur Figma et la rédaction, j aime concevoir des expériences à la fois esthétiques, claires et utiles.',
+      p2: 'Curieuse et polyvalente, j explore différentes façons de raconter des idées, transmettre des émotions et créer des connexions authentiques à travers le contenu et le visuel.',
+      devTitle: 'Développement',
+      dev: ['HTML/CSS', 'JavaScript', 'React', 'TypeScript', 'Tailwind CSS', 'AdonisJS', 'PostgreSQL'],
+      toolsTitle: 'Outils',
+      tools: ['Git/GitHub', 'Figma', 'Canva'],
+    },
+    projects: {
+      tag: 'Section projets',
+      title: 'Des interfaces qui convertissent et restent mémorables.',
+      side: 'Sélection de projets représentatifs de mon approche: clarté, impact visuel et performance.',
+      demo: 'Demo',
+      code: 'Code',
+      items: [
+        {
+          title: 'Sekisa ye lelo',
+          summary: 'Une plateforme pour faire des dons à une œuvre de charité pour les enfants défavorisés.',
+          stack: ['Design UI/UX', 'Base de données', 'Projet de groupe'],
+          codeLabel: 'Design',
+        },
+        {
+          title: 'Twitter Clone',
+          summary: "Réplique fonctionnelle de l'application Twitter avec un flux social interactif.",
+          stack: ['AdonisJS', 'PostgreSQL', 'Frontend Web'],
+        },
+        {
+          title: 'Ancien portfolio (V1)',
+          summary: 'Première version de mon portfolio personnel, utilisée comme base d évolution vers une direction visuelle plus affirmée.',
+          stack: ['HTML/CSS', 'JavaScript', 'Portfolio'],
+        },
+      ],
+    },
+    contact: {
+      tag: 'Contact',
+      title: 'Un projet en tête? Parlons-en.',
+      intro: 'Décris ton besoin en quelques lignes pour que je te réponde rapidement.',
+      name: 'Nom',
+      email: 'Email',
+      message: 'Message',
+      namePlaceholder: 'Ton nom',
+      emailPlaceholder: 'ton@email.com',
+      messagePlaceholder: 'Dis-moi ton besoin, le contexte et le delai.',
+      submit: 'Envoyer le message',
+      sending: 'Envoi en cours...',
+      configMissing: 'Configuration manquante: ajoute VITE_WEB3FORMS_ACCESS_KEY dans ton environnement.',
+      sendError: "L'envoi du message a échoué.",
+      sendSuccess: 'Message envoyé avec succès. Je te réponds vite.',
+    },
+    footer: {
+      role: 'Frontend Developer & UI/UX Designer',
+      rights: 'Tous droits réservés.',
+      email: 'Email',
+      linkedin: 'LinkedIn',
+      github: 'GitHub',
+      cv: 'CV',
+    },
+  },
+  en: {
+    langLabel: 'Language',
+    nav: {
+      home: 'Home',
+      about: 'About',
+      projects: 'Projects',
+      contact: 'Contact',
+      menu: 'Menu',
+      close: 'Close',
+    },
+    theme: {
+      light: 'Light',
+      dark: 'Dark',
+      toggleToDark: 'Switch to dark mode',
+      toggleToLight: 'Switch to light mode',
+    },
+    hero: {
+      intro: 'My name is...',
+      name: 'Candide Malale',
+      subtitle:
+        'Frontend Developer and UI/UX designer creating modern, clear, and impactful web experiences for ambitious brands and products.',
+      cv: 'View my CV',
+      contact: 'Contact me',
+      chips: ['React + Vite', 'Tailwind CSS', 'Framer Motion'],
+      quick: [
+        { label: 'Role', value: 'Frontend & UI/UX' },
+        { label: 'Focus', value: 'Performance, clarity, impact' },
+        { label: 'Availability', value: 'Freelance & Full-time' },
+      ],
+    },
+    about: {
+      tag: 'About',
+      title: 'I design useful, readable, and distinctive interfaces.',
+      side: 'A single section to quickly understand who I am and the technologies I use.',
+      p1: 'I am a creative professional passionate about communication, digital products, and human-centered impact. Through web development, Figma design, and writing, I love building experiences that are aesthetic, clear, and useful.',
+      p2: 'Curious and versatile, I explore different ways to tell ideas, convey emotions, and create authentic connections through content and visuals.',
+      devTitle: 'Development',
+      dev: ['HTML/CSS', 'JavaScript', 'React', 'TypeScript', 'Tailwind CSS', 'AdonisJS', 'PostgreSQL'],
+      toolsTitle: 'Tools',
+      tools: ['Git/GitHub', 'Figma', 'Canva'],
+    },
+    projects: {
+      tag: 'Projects section',
+      title: 'Interfaces that convert and stay memorable.',
+      side: 'A selection of projects that reflect my approach: clarity, visual impact, and performance.',
+      demo: 'Demo',
+      code: 'Code',
+      items: [
+        {
+          title: 'Sekisa ye lelo',
+          summary: 'A donation platform supporting a charity initiative for underprivileged children.',
+          stack: ['UI/UX Design', 'Database', 'Team project'],
+          codeLabel: 'Design',
+        },
+        {
+          title: 'Twitter Clone',
+          summary: 'A functional Twitter clone with an interactive social feed.',
+          stack: ['AdonisJS', 'PostgreSQL', 'Web Frontend'],
+        },
+        {
+          title: 'Previous portfolio (V1)',
+          summary: 'The first version of my personal portfolio, used as a base to evolve toward a stronger visual direction.',
+          stack: ['HTML/CSS', 'JavaScript', 'Portfolio'],
+        },
+      ],
+    },
+    contact: {
+      tag: 'Contact',
+      title: 'Have a project in mind? Let us talk.',
+      intro: 'Describe your needs in a few lines and I will get back to you quickly.',
+      name: 'Name',
+      email: 'Email',
+      message: 'Message',
+      namePlaceholder: 'Your name',
+      emailPlaceholder: 'your@email.com',
+      messagePlaceholder: 'Tell me about your context, goals, and timeline.',
+      submit: 'Send message',
+      sending: 'Sending...',
+      configMissing: 'Missing configuration: add VITE_WEB3FORMS_ACCESS_KEY to your environment.',
+      sendError: 'Message sending failed.',
+      sendSuccess: 'Message sent successfully. I will reply soon.',
+    },
+    footer: {
+      role: 'Frontend Developer & UI/UX Designer',
+      rights: 'All rights reserved.',
+      email: 'Email',
+      linkedin: 'LinkedIn',
+      github: 'GitHub',
+      cv: 'CV',
+    },
+  },
+}
+
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
 
 function App() {
-  const currentYear = new Date().getFullYear()
-
+  const [language, setLanguage] = useState('fr')
+  const [isDark, setIsDark] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -53,6 +227,41 @@ function App() {
     type: '',
     message: '',
   })
+
+  const t = translations[language]
+
+  const projects = useMemo(
+    () =>
+      t.projects.items.map((project, index) => ({
+        ...project,
+        ...projectLinks[index],
+      })),
+    [t],
+  )
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem('theme')
+    const savedLang = window.localStorage.getItem('language')
+
+    if (savedTheme === 'dark') {
+      setIsDark(true)
+      document.documentElement.classList.add('dark')
+    }
+
+    if (savedLang === 'fr' || savedLang === 'en') {
+      setLanguage(savedLang)
+    }
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark)
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light')
+    window.localStorage.setItem('theme', isDark ? 'dark' : 'light')
+  }, [isDark])
+
+  useEffect(() => {
+    window.localStorage.setItem('language', language)
+  }, [language])
 
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -69,8 +278,7 @@ function App() {
       setSubmitState({
         loading: false,
         type: 'error',
-        message:
-          'Configuration manquante: ajoute VITE_WEB3FORMS_ACCESS_KEY dans ton environnement.',
+        message: t.contact.configMissing,
       })
       return
     }
@@ -97,63 +305,156 @@ function App() {
       const result = await response.json()
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "L'envoi du message a échoué.")
+        throw new Error(result.message || t.contact.sendError)
       }
 
       setSubmitState({
         loading: false,
         type: 'success',
-        message: 'Message envoyé avec succès. Je te réponds vite.',
+        message: t.contact.sendSuccess,
       })
       setFormData({ name: '', email: '', message: '' })
     } catch (error) {
       setSubmitState({
         loading: false,
         type: 'error',
-        message: error.message || "L'envoi du message a échoué.",
+        message: error.message || t.contact.sendError,
       })
     }
   }
 
+  const currentYear = new Date().getFullYear()
+
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-5 py-12 sm:px-8 md:gap-10 md:px-10 md:py-16">
+    <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-4 py-8 text-[#111111] dark:text-[#f8f8f8] sm:px-8 md:gap-10 md:px-10 md:py-12">
+      <header className="sticky top-3 z-40 border-4 border-[#111111] bg-[#fff9f0] p-3 shadow-[8px_8px_0_#111111] dark:border-[#f8f8f8] dark:bg-[#1f1f1f] dark:shadow-[8px_8px_0_#f8f8f8]">
+        <div className="flex items-center justify-between gap-3">
+          <a href="#home" className="text-sm font-black uppercase tracking-[0.08em] sm:text-base">
+            Candide
+          </a>
+
+          <button
+            type="button"
+            className="inline-flex items-center border-2 border-[#111111] bg-[#ffd60a] px-3 py-2 text-xs font-bold uppercase tracking-[0.08em] dark:border-[#f8f8f8] dark:bg-[#2f6ccf] md:hidden"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            aria-expanded={isMenuOpen}
+            aria-label={isMenuOpen ? t.nav.close : t.nav.menu}
+          >
+            {isMenuOpen ? t.nav.close : t.nav.menu}
+          </button>
+
+          <nav className="hidden items-center gap-4 md:flex">
+            <a href="#home" className="text-sm font-semibold hover:underline">{t.nav.home}</a>
+            <a href="#about" className="text-sm font-semibold hover:underline">{t.nav.about}</a>
+            <a href="#projects" className="text-sm font-semibold hover:underline">{t.nav.projects}</a>
+            <a href="#contact" className="text-sm font-semibold hover:underline">{t.nav.contact}</a>
+          </nav>
+
+          <div className="hidden items-center gap-2 md:flex">
+            <div className="flex items-center gap-1 border-2 border-[#111111] bg-[#fff9f0] p-1 dark:border-[#f8f8f8] dark:bg-[#1f1f1f]">
+              <button
+                type="button"
+                onClick={() => setLanguage('fr')}
+                className={`px-2 py-1 text-xs font-bold ${language === 'fr' ? 'bg-[#ffd60a] text-[#111111]' : ''}`}
+              >
+                FR
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage('en')}
+                className={`px-2 py-1 text-xs font-bold ${language === 'en' ? 'bg-[#3a86ff] text-[#111111]' : ''}`}
+              >
+                EN
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsDark((prev) => !prev)}
+              className="border-2 border-[#111111] bg-[#ff5d5d] px-3 py-2 text-xs font-bold uppercase tracking-[0.08em] dark:border-[#f8f8f8] dark:bg-[#2a2a2a]"
+              aria-label={isDark ? t.theme.toggleToLight : t.theme.toggleToDark}
+            >
+              {isDark ? t.theme.light : t.theme.dark}
+            </button>
+          </div>
+        </div>
+
+        {isMenuOpen && (
+          <div className="mt-3 border-t-2 border-[#111111] pt-3 dark:border-[#f8f8f8] md:hidden">
+            <nav className="grid gap-2">
+              <a href="#home" onClick={() => setIsMenuOpen(false)} className="text-sm font-semibold">{t.nav.home}</a>
+              <a href="#about" onClick={() => setIsMenuOpen(false)} className="text-sm font-semibold">{t.nav.about}</a>
+              <a href="#projects" onClick={() => setIsMenuOpen(false)} className="text-sm font-semibold">{t.nav.projects}</a>
+              <a href="#contact" onClick={() => setIsMenuOpen(false)} className="text-sm font-semibold">{t.nav.contact}</a>
+            </nav>
+
+            <div className="mt-3 flex items-center gap-2">
+              <div className="flex items-center gap-1 border-2 border-[#111111] bg-[#fff9f0] p-1 dark:border-[#f8f8f8] dark:bg-[#1f1f1f]">
+                <button
+                  type="button"
+                  onClick={() => setLanguage('fr')}
+                  className={`px-2 py-1 text-xs font-bold ${language === 'fr' ? 'bg-[#ffd60a] text-[#111111]' : ''}`}
+                >
+                  FR
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLanguage('en')}
+                  className={`px-2 py-1 text-xs font-bold ${language === 'en' ? 'bg-[#3a86ff] text-[#111111]' : ''}`}
+                >
+                  EN
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setIsDark((prev) => !prev)}
+                className="border-2 border-[#111111] bg-[#ff5d5d] px-3 py-2 text-xs font-bold uppercase tracking-[0.08em] dark:border-[#f8f8f8] dark:bg-[#2a2a2a]"
+                aria-label={isDark ? t.theme.toggleToLight : t.theme.toggleToDark}
+              >
+                {isDark ? t.theme.light : t.theme.dark}
+              </button>
+            </div>
+          </div>
+        )}
+      </header>
+
       <motion.section
+        id="home"
         initial="hidden"
         animate="show"
         transition={{ staggerChildren: 0.1, delayChildren: 0.1 }}
         aria-label="Hero portfolio"
-        className="relative w-full overflow-hidden border-4 border-[#111111] bg-[#fff9f0] p-6 shadow-[10px_10px_0_#111111] sm:p-8 md:p-12"
+        className="relative w-full overflow-hidden border-4 border-[#111111] bg-[#fff9f0] p-6 shadow-[10px_10px_0_#111111] dark:border-[#f8f8f8] dark:bg-[#1f1f1f] dark:shadow-[10px_10px_0_#f8f8f8] sm:p-8 md:p-12"
       >
-        <div className="pointer-events-none absolute -left-10 -top-10 h-28 w-28 rounded-full border-4 border-[#111111] bg-[#ff5d5d] md:h-36 md:w-36" />
-        <div className="pointer-events-none absolute -bottom-10 -right-10 h-28 w-28 border-4 border-[#111111] bg-[#3a86ff] md:h-40 md:w-40" />
+        <div className="pointer-events-none absolute -left-10 -top-10 h-28 w-28 rounded-full border-4 border-[#111111] bg-[#ff5d5d] dark:border-[#f8f8f8] md:h-36 md:w-36" />
+        <div className="pointer-events-none absolute -bottom-10 -right-10 h-28 w-28 border-4 border-[#111111] bg-[#3a86ff] dark:border-[#f8f8f8] md:h-40 md:w-40" />
 
         <div className="relative z-10 grid items-start gap-10 lg:grid-cols-[1.35fr_0.9fr]">
           <div>
             <motion.p
               variants={popIn}
               transition={{ duration: 0.45, ease: 'easeOut' }}
-              className="mb-5 inline-block border-2 border-[#111111] bg-[#ffd60a] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] sm:text-sm"
+              className="mb-5 inline-block border-2 border-[#111111] bg-[#ffd60a] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] dark:border-[#f8f8f8] sm:text-sm"
             >
-              Mon nom est...
+              {t.hero.intro}
             </motion.p>
 
             <motion.h1
               variants={popIn}
               transition={{ duration: 0.5, ease: 'easeOut' }}
-              className="max-w-3xl text-4xl font-medium leading-[0.95] tracking-[-0.03em] text-[#111111] sm:text-5xl md:text-6xl lg:text-7xl"
+              className="max-w-3xl text-4xl font-medium leading-[0.95] tracking-[-0.03em] sm:text-5xl md:text-6xl lg:text-7xl"
               style={{ fontFamily: "'Space Grotesk', 'Segoe UI', sans-serif" }}
             >
-              Candide Malale
+              {t.hero.name}
             </motion.h1>
 
             <motion.p
               variants={popIn}
               transition={{ duration: 0.45, ease: 'easeOut' }}
-              className="mt-5 max-w-2xl text-base leading-relaxed text-[#111111] sm:text-lg"
+              className="mt-5 max-w-2xl text-base leading-relaxed sm:text-lg"
             >
-              Développeur Frontend et UI/UX designer, je crée des expériences
-              web modernes, claires et impactantes pour des marques et des
-              produits ambitieux.
+              {t.hero.subtitle}
             </motion.p>
 
             <motion.div
@@ -165,15 +466,15 @@ function App() {
                 href="/cv/CV_2026-05-29_Candide_Kihumba.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center border-2 border-[#111111] bg-[#ff5d5d] px-5 py-3 text-sm font-bold uppercase tracking-[0.06em] text-[#111111] transition-transform duration-150 hover:-translate-y-1"
+                className="inline-flex items-center border-2 border-[#111111] bg-[#ff5d5d] px-5 py-3 text-sm font-bold uppercase tracking-[0.06em] text-[#111111] transition-transform duration-150 hover:-translate-y-1 dark:border-[#f8f8f8]"
               >
-                Voir mon CV
+                {t.hero.cv}
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center border-2 border-[#111111] bg-[#3a86ff] px-5 py-3 text-sm font-bold uppercase tracking-[0.06em] text-[#111111] transition-transform duration-150 hover:-translate-y-1"
+                className="inline-flex items-center border-2 border-[#111111] bg-[#3a86ff] px-5 py-3 text-sm font-bold uppercase tracking-[0.06em] text-[#111111] transition-transform duration-150 hover:-translate-y-1 dark:border-[#f8f8f8]"
               >
-                Me contacter
+                {t.hero.contact}
               </a>
             </motion.div>
 
@@ -182,15 +483,11 @@ function App() {
               transition={{ duration: 0.45, ease: 'easeOut' }}
               className="mt-8 flex flex-wrap gap-3"
             >
-              <li className="border-2 border-[#111111] bg-[#fff9f0] px-3 py-2 text-sm font-semibold">
-                React + Vite
-              </li>
-              <li className="border-2 border-[#111111] bg-[#ffd60a] px-3 py-2 text-sm font-semibold">
-                Tailwind CSS
-              </li>
-              <li className="border-2 border-[#111111] bg-[#fff9f0] px-3 py-2 text-sm font-semibold">
-                Framer Motion
-              </li>
+              {t.hero.chips.map((chip) => (
+                <li key={chip} className="border-2 border-[#111111] bg-[#fff9f0] px-3 py-2 text-sm font-semibold dark:border-[#f8f8f8] dark:bg-[#1f1f1f]">
+                  {chip}
+                </li>
+              ))}
             </motion.ul>
           </div>
 
@@ -200,20 +497,15 @@ function App() {
             className="grid gap-4"
             aria-label="Résumé rapide"
           >
-            <article className="border-[3px] border-[#111111] bg-[#ffd60a] p-4 shadow-[6px_6px_0_#111111]">
-              <p className="text-xs font-bold uppercase tracking-[0.08em]">Role</p>
-              <p className="mt-2 text-xl font-black">Frontend & UI/UX</p>
-            </article>
-
-            <article className="border-[3px] border-[#111111] bg-[#ff5d5d] p-4 shadow-[6px_6px_0_#111111]">
-              <p className="text-xs font-bold uppercase tracking-[0.08em]">Focus</p>
-              <p className="mt-2 text-xl font-black">Performance, clarté, impact</p>
-            </article>
-
-            <article className="border-[3px] border-[#111111] bg-[#3a86ff] p-4 shadow-[6px_6px_0_#111111]">
-              <p className="text-xs font-bold uppercase tracking-[0.08em]">Disponibilité</p>
-              <p className="mt-2 text-xl font-black">Freelance & CDI</p>
-            </article>
+            {t.hero.quick.map((item, index) => (
+              <article
+                key={item.label}
+                className={`border-[3px] border-[#111111] p-4 shadow-[6px_6px_0_#111111] dark:border-[#f8f8f8] dark:shadow-[6px_6px_0_#f8f8f8] ${index === 0 ? 'bg-[#ffd60a] dark:bg-[#e2b500]' : ''} ${index === 1 ? 'bg-[#ff5d5d] dark:bg-[#d14f4f]' : ''} ${index === 2 ? 'bg-[#3a86ff] dark:bg-[#2f6ccf]' : ''}`}
+              >
+                <p className="text-xs font-bold uppercase tracking-[0.08em]">{item.label}</p>
+                <p className="mt-2 text-xl font-black">{item.value}</p>
+              </article>
+            ))}
           </motion.aside>
         </div>
       </motion.section>
@@ -224,8 +516,8 @@ function App() {
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
         transition={{ staggerChildren: 0.1, delayChildren: 0.05 }}
-        aria-label="À propos"
-        className="w-full border-4 border-[#111111] bg-[#fff9f0] p-6 shadow-[10px_10px_0_#111111] sm:p-8 md:p-10"
+        aria-label={t.about.tag}
+        className="w-full border-4 border-[#111111] bg-[#fff9f0] p-6 shadow-[10px_10px_0_#111111] dark:border-[#f8f8f8] dark:bg-[#1f1f1f] dark:shadow-[10px_10px_0_#f8f8f8] sm:p-8 md:p-10"
       >
         <motion.div
           variants={popIn}
@@ -233,35 +525,24 @@ function App() {
           className="mb-8 flex flex-wrap items-end justify-between gap-4"
         >
           <div>
-            <p className="inline-block border-2 border-[#111111] bg-[#ffd60a] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] sm:text-sm">
-              À propos
+            <p className="inline-block border-2 border-[#111111] bg-[#ffd60a] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] dark:border-[#f8f8f8] sm:text-sm">
+              {t.about.tag}
             </p>
             <h2 className="mt-3 text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
-              Je conçois des interfaces utiles, lisibles et distinctives.
+              {t.about.title}
             </h2>
           </div>
-          <p className="max-w-md text-sm font-medium sm:text-base">
-            Une section unique pour comprendre qui je suis et les technologies que je maîtrise.
-          </p>
+          <p className="max-w-md text-sm font-medium sm:text-base">{t.about.side}</p>
         </motion.div>
 
         <div className="grid gap-5 lg:grid-cols-[1.3fr_0.7fr]">
           <motion.div
             variants={popIn}
             transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="border-[3px] border-[#111111] bg-[#fff9f0] p-5 shadow-[7px_7px_0_#111111]"
+            className="border-[3px] border-[#111111] bg-[#fff9f0] p-5 shadow-[7px_7px_0_#111111] dark:border-[#f8f8f8] dark:bg-[#1f1f1f] dark:shadow-[7px_7px_0_#f8f8f8]"
           >
-            <p className="text-base leading-relaxed sm:text-lg">
-              Je suis une créative passionnée par la communication, le digital
-              et les projets à impact humain. À travers le développement web,
-              le design sur Figma et la rédaction, j'aime concevoir des
-              expériences à la fois esthétiques, claires et utiles.
-            </p>
-            <p className="mt-4 text-base leading-relaxed sm:text-lg">
-              Curieuse et polyvalente, j'explore différentes façons de raconter
-              des idées, transmettre des émotions et créer des connexions
-              authentiques à travers le contenu et le visuel.
-            </p>
+            <p className="text-base leading-relaxed sm:text-lg">{t.about.p1}</p>
+            <p className="mt-4 text-base leading-relaxed sm:text-lg">{t.about.p2}</p>
           </motion.div>
 
           <motion.div
@@ -269,25 +550,25 @@ function App() {
             transition={{ duration: 0.45, ease: 'easeOut' }}
             className="grid gap-4"
           >
-            <article className="border-[3px] border-[#111111] bg-[#3a86ff] p-4 shadow-[6px_6px_0_#111111]">
-              <p className="text-xs font-bold uppercase tracking-[0.08em]">Développement</p>
+            <article className="border-[3px] border-[#111111] bg-[#3a86ff] p-4 shadow-[6px_6px_0_#111111] dark:border-[#f8f8f8] dark:bg-[#2f6ccf] dark:shadow-[6px_6px_0_#f8f8f8]">
+              <p className="text-xs font-bold uppercase tracking-[0.08em]">{t.about.devTitle}</p>
               <ul className="mt-3 flex flex-wrap gap-2">
-                <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">HTML/CSS</li>
-                <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">JavaScript</li>
-                <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">React</li>
-                <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">TypeScript</li>
-                <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">Tailwind CSS</li>
-                <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">AdonisJS</li>
-                <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">PostgreSQL</li>
+                {t.about.dev.map((item) => (
+                  <li key={item} className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold text-[#111111] dark:border-[#f8f8f8] dark:bg-[#1f1f1f] dark:text-[#f8f8f8]">
+                    {item}
+                  </li>
+                ))}
               </ul>
             </article>
 
-            <article className="border-[3px] border-[#111111] bg-[#ff5d5d] p-4 shadow-[6px_6px_0_#111111]">
-              <p className="text-xs font-bold uppercase tracking-[0.08em]">Outils</p>
+            <article className="border-[3px] border-[#111111] bg-[#ff5d5d] p-4 shadow-[6px_6px_0_#111111] dark:border-[#f8f8f8] dark:bg-[#d14f4f] dark:shadow-[6px_6px_0_#f8f8f8]">
+              <p className="text-xs font-bold uppercase tracking-[0.08em]">{t.about.toolsTitle}</p>
               <ul className="mt-3 flex flex-wrap gap-2">
-                <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">Git/GitHub</li>
-                <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">Figma</li>
-                <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">Canva</li>
+                {t.about.tools.map((item) => (
+                  <li key={item} className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold text-[#111111] dark:border-[#f8f8f8] dark:bg-[#1f1f1f] dark:text-[#f8f8f8]">
+                    {item}
+                  </li>
+                ))}
               </ul>
             </article>
           </motion.div>
@@ -300,8 +581,8 @@ function App() {
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
         transition={{ staggerChildren: 0.12, delayChildren: 0.05 }}
-        aria-label="Projets sélectionnés"
-        className="w-full border-4 border-[#111111] bg-[#fff9f0] p-6 shadow-[10px_10px_0_#111111] sm:p-8 md:p-10"
+        aria-label={t.projects.tag}
+        className="w-full border-4 border-[#111111] bg-[#fff9f0] p-6 shadow-[10px_10px_0_#111111] dark:border-[#f8f8f8] dark:bg-[#1f1f1f] dark:shadow-[10px_10px_0_#f8f8f8] sm:p-8 md:p-10"
       >
         <motion.div
           variants={popIn}
@@ -309,16 +590,14 @@ function App() {
           className="mb-8 flex flex-wrap items-end justify-between gap-4"
         >
           <div>
-            <p className="inline-block border-2 border-[#111111] bg-[#3a86ff] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] sm:text-sm">
-              Section projets
+            <p className="inline-block border-2 border-[#111111] bg-[#3a86ff] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] dark:border-[#f8f8f8] sm:text-sm">
+              {t.projects.tag}
             </p>
             <h2 className="mt-3 text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
-              Des interfaces qui convertissent et restent memorables.
+              {t.projects.title}
             </h2>
           </div>
-          <p className="max-w-md text-sm font-medium sm:text-base">
-            Sélection de projets représentatifs de mon approche: clarté, impact visuel et performance.
-          </p>
+          <p className="max-w-md text-sm font-medium sm:text-base">{t.projects.side}</p>
         </motion.div>
 
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -327,9 +606,9 @@ function App() {
               key={project.title}
               variants={popIn}
               transition={{ duration: 0.45, ease: 'easeOut' }}
-              className="group flex h-full flex-col border-[3px] border-[#111111] bg-[#fff9f0] shadow-[7px_7px_0_#111111]"
+              className="group flex h-full flex-col border-[3px] border-[#111111] bg-[#fff9f0] shadow-[7px_7px_0_#111111] dark:border-[#f8f8f8] dark:bg-[#1f1f1f] dark:shadow-[7px_7px_0_#f8f8f8]"
             >
-              <div className={`border-b-[3px] border-[#111111] p-4 ${project.color}`}>
+              <div className={`border-b-[3px] border-[#111111] p-4 text-[#111111] dark:border-[#f8f8f8] ${project.color}`}>
                 <h3 className="text-2xl font-black leading-tight">{project.title}</h3>
               </div>
 
@@ -340,7 +619,7 @@ function App() {
                   {project.stack.map((item) => (
                     <li
                       key={item}
-                      className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold uppercase tracking-[0.05em]"
+                      className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold uppercase tracking-[0.05em] dark:border-[#f8f8f8] dark:bg-[#1f1f1f]"
                     >
                       {item}
                     </li>
@@ -350,15 +629,19 @@ function App() {
                 <div className="mt-6 flex gap-2">
                   <a
                     href={project.liveUrl}
-                    className="border-2 border-[#111111] bg-[#ffd60a] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] transition-transform duration-150 group-hover:-translate-y-1"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="border-2 border-[#111111] bg-[#ffd60a] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] text-[#111111] transition-transform duration-150 group-hover:-translate-y-1 dark:border-[#f8f8f8]"
                   >
-                    Demo
+                    {t.projects.demo}
                   </a>
                   <a
                     href={project.codeUrl}
-                    className="border-2 border-[#111111] bg-[#fff9f0] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] transition-transform duration-150 group-hover:-translate-y-1"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="border-2 border-[#111111] bg-[#fff9f0] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] transition-transform duration-150 group-hover:-translate-y-1 dark:border-[#f8f8f8] dark:bg-[#2a2a2a]"
                   >
-                    {project.codeLabel || 'Code'}
+                    {project.codeLabel || t.projects.code}
                   </a>
                 </div>
               </div>
@@ -373,22 +656,22 @@ function App() {
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
         transition={{ staggerChildren: 0.1, delayChildren: 0.05 }}
-        aria-label="Formulaire de contact"
-        className="w-full border-4 border-[#111111] bg-[#fff9f0] p-6 shadow-[10px_10px_0_#111111] sm:p-8 md:p-10"
+        aria-label={t.contact.tag}
+        className="w-full border-4 border-[#111111] bg-[#fff9f0] p-6 shadow-[10px_10px_0_#111111] dark:border-[#f8f8f8] dark:bg-[#1f1f1f] dark:shadow-[10px_10px_0_#f8f8f8] sm:p-8 md:p-10"
       >
         <motion.div
           variants={popIn}
           transition={{ duration: 0.45, ease: 'easeOut' }}
           className="mb-8"
         >
-          <p className="inline-block border-2 border-[#111111] bg-[#ff5d5d] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] sm:text-sm">
-            Contact
+          <p className="inline-block border-2 border-[#111111] bg-[#ff5d5d] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] dark:border-[#f8f8f8] sm:text-sm">
+            {t.contact.tag}
           </p>
           <h2 className="mt-3 text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
-            Un projet en tête? Parlons-en.
+            {t.contact.title}
           </h2>
           <p className="mt-3 max-w-2xl text-sm font-medium sm:text-base">
-            Décris ton besoin en quelques lignes pour que je te réponde rapidement.
+            {t.contact.intro}
           </p>
         </motion.div>
 
@@ -398,67 +681,67 @@ function App() {
           onSubmit={handleSubmit}
           className="grid gap-4 md:grid-cols-2"
         >
-            <label className="flex flex-col gap-2 text-sm font-bold uppercase tracking-[0.06em]">
-              Nom
-              <input
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                autoComplete="name"
-                className="border-[3px] border-[#111111] bg-[#fff9f0] px-3 py-3 text-base font-medium normal-case outline-none transition-transform duration-150 focus:-translate-y-1"
-                placeholder="Ton nom"
-              />
-            </label>
+          <label className="flex flex-col gap-2 text-sm font-bold uppercase tracking-[0.06em]">
+            {t.contact.name}
+            <input
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+              autoComplete="name"
+              className="border-[3px] border-[#111111] bg-[#fff9f0] px-3 py-3 text-base font-medium normal-case outline-none transition-transform duration-150 focus:-translate-y-1 dark:border-[#f8f8f8] dark:bg-[#1f1f1f]"
+              placeholder={t.contact.namePlaceholder}
+            />
+          </label>
 
-            <label className="flex flex-col gap-2 text-sm font-bold uppercase tracking-[0.06em]">
-              Email
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                autoComplete="email"
-                className="border-[3px] border-[#111111] bg-[#fff9f0] px-3 py-3 text-base font-medium normal-case outline-none transition-transform duration-150 focus:-translate-y-1"
-                placeholder="ton@email.com"
-              />
-            </label>
+          <label className="flex flex-col gap-2 text-sm font-bold uppercase tracking-[0.06em]">
+            {t.contact.email}
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+              autoComplete="email"
+              className="border-[3px] border-[#111111] bg-[#fff9f0] px-3 py-3 text-base font-medium normal-case outline-none transition-transform duration-150 focus:-translate-y-1 dark:border-[#f8f8f8] dark:bg-[#1f1f1f]"
+              placeholder={t.contact.emailPlaceholder}
+            />
+          </label>
 
-            <label className="md:col-span-2 flex flex-col gap-2 text-sm font-bold uppercase tracking-[0.06em]">
-              Message
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                required
-                rows={6}
-                className="resize-y border-[3px] border-[#111111] bg-[#fff9f0] px-3 py-3 text-base font-medium normal-case outline-none transition-transform duration-150 focus:-translate-y-1"
-                placeholder="Dis-moi ton besoin, le contexte et le delai."
-              />
-            </label>
+          <label className="md:col-span-2 flex flex-col gap-2 text-sm font-bold uppercase tracking-[0.06em]">
+            {t.contact.message}
+            <textarea
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              required
+              rows={6}
+              className="resize-y border-[3px] border-[#111111] bg-[#fff9f0] px-3 py-3 text-base font-medium normal-case outline-none transition-transform duration-150 focus:-translate-y-1 dark:border-[#f8f8f8] dark:bg-[#1f1f1f]"
+              placeholder={t.contact.messagePlaceholder}
+            />
+          </label>
 
-            <input type="hidden" name="botcheck" value="" />
+          <input type="hidden" name="botcheck" value="" />
 
-            <div className="md:col-span-2 flex flex-wrap items-center gap-3">
-              <button
-                type="submit"
-                disabled={submitState.loading}
-                className="border-[3px] border-[#111111] bg-[#ffd60a] px-5 py-3 text-sm font-black uppercase tracking-[0.06em] transition-transform duration-150 hover:-translate-y-1 disabled:cursor-not-allowed disabled:opacity-60"
+          <div className="md:col-span-2 flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              disabled={submitState.loading}
+              className="border-[3px] border-[#111111] bg-[#ffd60a] px-5 py-3 text-sm font-black uppercase tracking-[0.06em] text-[#111111] transition-transform duration-150 hover:-translate-y-1 disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#f8f8f8]"
+            >
+              {submitState.loading ? t.contact.sending : t.contact.submit}
+            </button>
+
+            {submitState.message && (
+              <p
+                className={`border-2 border-[#111111] px-3 py-2 text-sm font-semibold text-[#111111] dark:border-[#f8f8f8] ${
+                  submitState.type === 'success' ? 'bg-[#3a86ff]' : 'bg-[#ff5d5d]'
+                }`}
               >
-                {submitState.loading ? 'Envoi en cours...' : 'Envoyer le message'}
-              </button>
-
-              {submitState.message && (
-                <p
-                  className={`border-2 border-[#111111] px-3 py-2 text-sm font-semibold ${
-                    submitState.type === 'success' ? 'bg-[#3a86ff]' : 'bg-[#ff5d5d]'
-                  }`}
-                >
-                  {submitState.message}
-                </p>
-              )}
-            </div>
+                {submitState.message}
+              </p>
+            )}
+          </div>
         </motion.form>
       </motion.section>
 
@@ -468,27 +751,27 @@ function App() {
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.45, ease: 'easeOut' }}
         aria-label="Pied de page"
-        className="w-full border-4 border-[#111111] bg-[#fff9f0] p-6 shadow-[10px_10px_0_#111111] sm:p-8"
+        className="w-full border-4 border-[#111111] bg-[#fff9f0] p-6 shadow-[10px_10px_0_#111111] dark:border-[#f8f8f8] dark:bg-[#1f1f1f] dark:shadow-[10px_10px_0_#f8f8f8] sm:p-8"
       >
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-2xl font-black leading-tight">Candide Malale</p>
-            <p className="mt-2 text-sm font-medium sm:text-base">Frontend Developer & UI/UX Designer</p>
+            <p className="mt-2 text-sm font-medium sm:text-base">{t.footer.role}</p>
           </div>
 
           <ul className="flex flex-wrap gap-2">
             <li>
               <a
                 href="mailto:cnddkhb432@gmail.com"
-                className="inline-flex border-2 border-[#111111] bg-[#ffd60a] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] transition-transform duration-150 hover:-translate-y-1"
+                className="inline-flex border-2 border-[#111111] bg-[#ffd60a] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] text-[#111111] transition-transform duration-150 hover:-translate-y-1 dark:border-[#f8f8f8]"
               >
-                Email
+                {t.footer.email}
               </a>
             </li>
             <li>
               <a
                 href="tel:+243988052705"
-                className="inline-flex border-2 border-[#111111] bg-[#ff5d5d] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] transition-transform duration-150 hover:-translate-y-1"
+                className="inline-flex border-2 border-[#111111] bg-[#ff5d5d] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] text-[#111111] transition-transform duration-150 hover:-translate-y-1 dark:border-[#f8f8f8]"
               >
                 0988052705
               </a>
@@ -498,9 +781,9 @@ function App() {
                 href="https://github.com/Cndd-k2"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex border-2 border-[#111111] bg-[#3a86ff] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] transition-transform duration-150 hover:-translate-y-1"
+                className="inline-flex border-2 border-[#111111] bg-[#3a86ff] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] text-[#111111] transition-transform duration-150 hover:-translate-y-1 dark:border-[#f8f8f8]"
               >
-                GitHub
+                {t.footer.github}
               </a>
             </li>
             <li>
@@ -508,9 +791,9 @@ function App() {
                 href="https://www.linkedin.com/in/candide-malale-5b7058259/"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex border-2 border-[#111111] bg-[#fff9f0] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] transition-transform duration-150 hover:-translate-y-1"
+                className="inline-flex border-2 border-[#111111] bg-[#fff9f0] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] transition-transform duration-150 hover:-translate-y-1 dark:border-[#f8f8f8] dark:bg-[#2a2a2a]"
               >
-                LinkedIn
+                {t.footer.linkedin}
               </a>
             </li>
             <li>
@@ -518,16 +801,16 @@ function App() {
                 href="/cv/CV_2026-05-29_Candide_Kihumba.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex border-2 border-[#111111] bg-[#ffd60a] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] transition-transform duration-150 hover:-translate-y-1"
+                className="inline-flex border-2 border-[#111111] bg-[#ffd60a] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] text-[#111111] transition-transform duration-150 hover:-translate-y-1 dark:border-[#f8f8f8]"
               >
-                CV
+                {t.footer.cv}
               </a>
             </li>
           </ul>
         </div>
 
-        <p className="mt-5 border-t-2 border-[#111111] pt-4 text-xs font-medium uppercase tracking-[0.06em]">
-          © {currentYear} Candide Malale. Tous droits réservés.
+        <p className="mt-5 border-t-2 border-[#111111] pt-4 text-xs font-medium uppercase tracking-[0.06em] dark:border-[#f8f8f8]">
+          © {currentYear} Candide Malale. {t.footer.rights}
         </p>
       </motion.footer>
     </main>

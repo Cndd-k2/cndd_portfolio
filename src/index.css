@@ -10,6 +10,17 @@
   --coral: #ff5d5d;
   --blue: #3a86ff;
   --yellow: #ffd60a;
+  --bg-spot-1: rgba(255, 93, 93, 0.25);
+  --bg-spot-2: rgba(58, 134, 255, 0.22);
+  --bg-start: #fffdf8;
+}
+
+:root[data-theme='dark'] {
+  --ink: #f8f8f8;
+  --paper: #171717;
+  --bg-spot-1: rgba(255, 93, 93, 0.08);
+  --bg-spot-2: rgba(58, 134, 255, 0.1);
+  --bg-start: #0f0f0f;
 }
 
 * {
@@ -28,7 +39,7 @@ body {
   font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
   color: var(--ink);
   background:
-    radial-gradient(circle at 15% 10%, rgba(255, 93, 93, 0.25), transparent 35%),
-    radial-gradient(circle at 85% 20%, rgba(58, 134, 255, 0.22), transparent 35%),
-    linear-gradient(180deg, #fffdf8 0%, var(--paper) 100%);
+    radial-gradient(circle at 15% 10%, var(--bg-spot-1), transparent 35%),
+    radial-gradient(circle at 85% 20%, var(--bg-spot-2), transparent 35%),
+    linear-gradient(180deg, var(--bg-start) 0%, var(--paper) 100%);
 }
