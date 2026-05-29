@@ -23,7 +23,7 @@ const projects = [
     stack: ['AdonisJS', 'PostgreSQL', 'Frontend Web'],
     color: 'bg-[#ff5d5d]',
     liveUrl: 'https://capstone-x-clone-adonis-cndd-k2-production-fb57.up.railway.app/',
-    codeUrl: '#',
+    codeUrl: 'https://github.com/kadea-academy-learners/capstone-x-clone-adonis-Cndd-k2.git',
   },
   {
     title: 'Site Vitrine Studio',
