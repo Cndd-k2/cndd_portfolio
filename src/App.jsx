@@ -272,6 +272,7 @@ function App() {
               <ul className="mt-3 flex flex-wrap gap-2">
                 <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">HTML/CSS</li>
                 <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">JavaScript</li>
+                <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">React</li>
                 <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">TypeScript</li>
                 <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">Tailwind CSS</li>
                 <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">AdonisJS</li>
