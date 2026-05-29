@@ -17,12 +17,12 @@ const projects = [
     codeUrl: 'https://www.figma.com/design/JzsO2TlOB4scTWwluJbEMi/sekisa-ye-lelo',
   },
   {
-    title: 'Dashboard Produit',
+    title: 'Twitter Clone',
     summary:
-      'Interface de suivi KPI mobile-first avec grille modulaire et composants reutilisables.',
-    stack: ['React', 'Chart UI', 'Responsive'],
+      "Réplique fonctionnelle de l'application Twitter avec un flux social interactif.",
+    stack: ['AdonisJS', 'PostgreSQL', 'Frontend Web'],
     color: 'bg-[#ff5d5d]',
-    liveUrl: '#',
+    liveUrl: 'https://capstone-x-clone-adonis-cndd-k2-production-fb57.up.railway.app/',
     codeUrl: '#',
   },
   {
