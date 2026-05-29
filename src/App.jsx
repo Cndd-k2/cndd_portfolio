@@ -27,13 +27,13 @@ const projects = [
     codeUrl: 'https://github.com/kadea-academy-learners/capstone-x-clone-adonis-Cndd-k2.git',
   },
   {
-    title: 'Site Vitrine Studio',
+    title: 'Ancien portfolio (V1)',
     summary:
-      'Site editorial color-blocking axe storytelling et performance Lighthouse.',
-    stack: ['Vite', 'Tailwind', 'SEO'],
+      "Première version de mon portfolio personnel, utilisée comme base d'évolution vers une direction visuelle plus affirmée.",
+    stack: ['HTML/CSS', 'JavaScript', 'Portfolio'],
     color: 'bg-[#3a86ff]',
-    liveUrl: '#',
-    codeUrl: '#',
+    liveUrl: 'https://cndd-k2.github.io/my-portfolio/',
+    codeUrl: 'https://github.com/Cndd-k2/my-portfolio.git',
   },
 ]
 
