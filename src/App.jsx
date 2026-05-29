@@ -335,7 +335,7 @@ function App() {
             aria-label="Candide logo"
           >
             <span className="inline-flex items-baseline leading-none">
-              <span className="-mr-[1px] text-[1.16em] font-black uppercase" style={{ fontFamily: "'Princess Sofia', cursive" }}>C</span>
+              <span className="mr-[1px] text-[1.08em] font-black uppercase" style={{ fontFamily: "'Princess Sofia', cursive" }}>C</span>
               <span className="text-[0.95em] font-normal lowercase opacity-95" style={{ fontFamily: "'Outfit', 'Space Grotesk', sans-serif" }}>
                 andide
               </span>
