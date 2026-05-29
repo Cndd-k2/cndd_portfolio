@@ -287,6 +287,75 @@ function App() {
       </motion.section>
 
       <motion.section
+        id="about"
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ staggerChildren: 0.1, delayChildren: 0.05 }}
+        aria-label="A propos"
+        className="w-full border-4 border-[#111111] bg-[#fff9f0] p-6 shadow-[10px_10px_0_#111111] sm:p-8 md:p-10"
+      >
+        <motion.div
+          variants={popIn}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="mb-8 flex flex-wrap items-end justify-between gap-4"
+        >
+          <div>
+            <p className="inline-block border-2 border-[#111111] bg-[#ffd60a] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] sm:text-sm">
+              A propos
+            </p>
+            <h2 className="mt-3 text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
+              Je conçois des interfaces utiles, lisibles et distinctives.
+            </h2>
+          </div>
+          <p className="max-w-md text-sm font-medium sm:text-base">
+            Je combine direction visuelle, ergonomie et développement frontend pour creer des experiences web solides et memorables.
+          </p>
+        </motion.div>
+
+        <div className="grid gap-5 lg:grid-cols-[1.3fr_0.7fr]">
+          <motion.div
+            variants={popIn}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="border-[3px] border-[#111111] bg-[#fff9f0] p-5 shadow-[7px_7px_0_#111111]"
+          >
+            <p className="text-base leading-relaxed sm:text-lg">
+              Je suis Candide Malale, developpeur frontend et UI/UX designer.
+              J aime construire des interfaces minimalistes mais expressives,
+              avec une attention particuliere portee au rythme visuel, a la
+              clarte du message et a la performance.
+            </p>
+            <p className="mt-4 text-base leading-relaxed sm:text-lg">
+              Mon objectif est simple: transformer une idee en experience web
+              elegante, efficace et facile a comprendre, du premier regard jusqu
+              a la prise de contact.
+            </p>
+          </motion.div>
+
+          <motion.div
+            variants={popIn}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="grid gap-4"
+          >
+            <article className="border-[3px] border-[#111111] bg-[#3a86ff] p-4 shadow-[6px_6px_0_#111111]">
+              <p className="text-xs font-bold uppercase tracking-[0.08em]">Approche</p>
+              <p className="mt-2 text-lg font-black">Design utile et clair</p>
+            </article>
+
+            <article className="border-[3px] border-[#111111] bg-[#ff5d5d] p-4 shadow-[6px_6px_0_#111111]">
+              <p className="text-xs font-bold uppercase tracking-[0.08em]">Priorite</p>
+              <p className="mt-2 text-lg font-black">Impact visuel sans surcharge</p>
+            </article>
+
+            <article className="border-[3px] border-[#111111] bg-[#ffd60a] p-4 shadow-[6px_6px_0_#111111]">
+              <p className="text-xs font-bold uppercase tracking-[0.08em]">Valeur</p>
+              <p className="mt-2 text-lg font-black">Rapidité, structure, precision</p>
+            </article>
+          </motion.div>
+        </div>
+      </motion.section>
+
+      <motion.section
         id="contact"
         initial="hidden"
         whileInView="show"
