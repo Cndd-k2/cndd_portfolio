@@ -390,51 +390,12 @@ function App() {
           </p>
         </motion.div>
 
-        <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-          <motion.aside
-            variants={popIn}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="border-[3px] border-[#111111] bg-[#fff9f0] p-5 shadow-[7px_7px_0_#111111]"
-            aria-label="Coordonnées"
-          >
-            <h3 className="text-2xl font-black leading-tight">Coordonnées</h3>
-            <p className="mt-3 text-sm font-medium sm:text-base">
-              Tu peux me contacter directement via le formulaire ou mes liens ci-dessous.
-            </p>
-
-            <ul className="mt-5 grid gap-3">
-              <li className="border-2 border-[#111111] bg-[#ffd60a] px-3 py-2 text-sm font-semibold">
-                Email: via formulaire ci-contre
-              </li>
-              <li>
-                <a
-                  href="https://github.com/Cndd-k2"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex w-full border-2 border-[#111111] bg-[#3a86ff] px-3 py-2 text-sm font-semibold transition-transform duration-150 hover:-translate-y-1"
-                >
-                  GitHub: Cndd-k2
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/cv/CV_2026-05-29_Candide_Kihumba.pdf"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex w-full border-2 border-[#111111] bg-[#ff5d5d] px-3 py-2 text-sm font-semibold transition-transform duration-150 hover:-translate-y-1"
-                >
-                  Voir mon CV
-                </a>
-              </li>
-            </ul>
-          </motion.aside>
-
-          <motion.form
-            variants={popIn}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            onSubmit={handleSubmit}
-            className="grid gap-4 md:grid-cols-2"
-          >
+        <motion.form
+          variants={popIn}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          onSubmit={handleSubmit}
+          className="grid gap-4 md:grid-cols-2"
+        >
             <label className="flex flex-col gap-2 text-sm font-bold uppercase tracking-[0.06em]">
               Nom
               <input
@@ -496,8 +457,7 @@ function App() {
                 </p>
               )}
             </div>
-          </motion.form>
-        </div>
+        </motion.form>
       </motion.section>
     </main>
   )
