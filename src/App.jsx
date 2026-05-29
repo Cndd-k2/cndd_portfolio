@@ -336,12 +336,9 @@ function App() {
           >
             <span className="inline-flex items-baseline leading-none">
               <span className="-mr-[1px] text-[1.16em] font-black uppercase" style={{ fontFamily: "'Princess Sofia', cursive" }}>C</span>
-              <span className="text-[0.95em] font-normal lowercase opacity-95" style={{ fontFamily: "'Playfair Display', serif" }}>a</span>
-              <span className="text-[0.95em] font-normal lowercase opacity-95" style={{ fontFamily: "'Josefin Sans', sans-serif" }}>n</span>
-              <span className="text-[0.95em] font-normal lowercase opacity-95" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>d</span>
-              <span className="text-[0.95em] font-normal lowercase opacity-95" style={{ fontFamily: "'Raleway', sans-serif" }}>i</span>
-              <span className="text-[0.95em] font-normal lowercase opacity-95" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>d</span>
-              <span className="text-[0.95em] font-normal lowercase opacity-95" style={{ fontFamily: "'Clicker Script', cursive" }}>e</span>
+              <span className="text-[0.95em] font-normal lowercase opacity-95" style={{ fontFamily: "'Outfit', 'Space Grotesk', sans-serif" }}>
+                andide
+              </span>
             </span>
             <span className="inline-flex h-7 w-7 items-center justify-center border-2 border-[#111111] bg-[#ffd60a] text-[#111111] dark:border-[#f8f8f8] dark:bg-[#2f6ccf] dark:text-[#f8f8f8] sm:h-8 sm:w-8">
               <svg
