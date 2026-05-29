@@ -331,22 +331,22 @@ function App() {
         <div className="flex items-center justify-between gap-3">
           <a
             href="#home"
-            className="inline-flex items-center gap-3 text-3xl leading-none tracking-[0.06em] sm:text-4xl"
+            className="inline-flex items-center gap-2 text-2xl leading-none tracking-[0.03em] sm:text-3xl"
             aria-label="Candide logo"
           >
-            <span className="inline-flex items-end">
-              <span className="font-black uppercase" style={{ fontFamily: "'Princess Sofia', cursive" }}>C</span>
-              <span className="font-normal lowercase" style={{ fontFamily: "'Playfair Display', serif" }}>a</span>
-              <span className="font-normal lowercase" style={{ fontFamily: "'Josefin Sans', sans-serif" }}>n</span>
-              <span className="font-normal lowercase" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>d</span>
-              <span className="font-normal lowercase" style={{ fontFamily: "'Raleway', sans-serif" }}>i</span>
-              <span className="font-normal lowercase" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>d</span>
-              <span className="font-normal lowercase" style={{ fontFamily: "'Clicker Script', cursive" }}>e</span>
+            <span className="inline-flex items-baseline leading-none">
+              <span className="-mr-[1px] text-[1.16em] font-black uppercase" style={{ fontFamily: "'Princess Sofia', cursive" }}>C</span>
+              <span className="text-[0.95em] font-normal lowercase opacity-95" style={{ fontFamily: "'Playfair Display', serif" }}>a</span>
+              <span className="text-[0.95em] font-normal lowercase opacity-95" style={{ fontFamily: "'Josefin Sans', sans-serif" }}>n</span>
+              <span className="text-[0.95em] font-normal lowercase opacity-95" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>d</span>
+              <span className="text-[0.95em] font-normal lowercase opacity-95" style={{ fontFamily: "'Raleway', sans-serif" }}>i</span>
+              <span className="text-[0.95em] font-normal lowercase opacity-95" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>d</span>
+              <span className="text-[0.95em] font-normal lowercase opacity-95" style={{ fontFamily: "'Clicker Script', cursive" }}>e</span>
             </span>
-            <span className="inline-flex h-8 w-8 items-center justify-center border-2 border-[#111111] bg-[#ffd60a] text-[#111111] dark:border-[#f8f8f8] dark:bg-[#2f6ccf] dark:text-[#f8f8f8] sm:h-9 sm:w-9">
+            <span className="inline-flex h-7 w-7 items-center justify-center border-2 border-[#111111] bg-[#ffd60a] text-[#111111] dark:border-[#f8f8f8] dark:bg-[#2f6ccf] dark:text-[#f8f8f8] sm:h-8 sm:w-8">
               <svg
-                width="18"
-                height="18"
+                width="16"
+                height="16"
                 viewBox="0 0 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
