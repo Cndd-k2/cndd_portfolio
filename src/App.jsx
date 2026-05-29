@@ -12,6 +12,7 @@ const projects = [
     summary:
       'Une plateforme pour faire des dons à une œuvre de charité pour les enfants défavorisés.',
     stack: ['Design UI/UX', 'Base de données', 'Projet de groupe'],
+    codeLabel: 'Design',
     color: 'bg-[#ffd60a]',
     liveUrl: 'https://sekisa-biso-lelo-web-site.vercel.app',
     codeUrl: 'https://www.figma.com/design/JzsO2TlOB4scTWwluJbEMi/sekisa-ye-lelo',
@@ -354,7 +355,7 @@ function App() {
                     href={project.codeUrl}
                     className="border-2 border-[#111111] bg-[#fff9f0] px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] transition-transform duration-150 group-hover:-translate-y-1"
                   >
-                    Code
+                    {project.codeLabel || 'Code'}
                   </a>
                 </div>
               </div>
