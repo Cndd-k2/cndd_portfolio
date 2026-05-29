@@ -329,8 +329,40 @@ function App() {
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-4 py-8 text-[#111111] dark:text-[#f8f8f8] sm:px-8 md:gap-10 md:px-10 md:py-12">
       <header className="sticky top-3 z-40 border-4 border-[#111111] bg-[#fff9f0] p-3 shadow-[8px_8px_0_#111111] dark:border-[#f8f8f8] dark:bg-[#1f1f1f] dark:shadow-[8px_8px_0_#f8f8f8]">
         <div className="flex items-center justify-between gap-3">
-          <a href="#home" className="text-sm font-black uppercase tracking-[0.08em] sm:text-base">
-            Candide
+          <a
+            href="#home"
+            className="inline-flex items-center gap-3 text-3xl leading-none tracking-[0.06em] sm:text-4xl"
+            aria-label="Candide logo"
+          >
+            <span className="inline-flex items-end">
+              <span className="font-black uppercase" style={{ fontFamily: "'Princess Sofia', cursive" }}>C</span>
+              <span className="font-normal lowercase" style={{ fontFamily: "'Playfair Display', serif" }}>a</span>
+              <span className="font-normal lowercase" style={{ fontFamily: "'Josefin Sans', sans-serif" }}>n</span>
+              <span className="font-normal lowercase" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>d</span>
+              <span className="font-normal lowercase" style={{ fontFamily: "'Raleway', sans-serif" }}>i</span>
+              <span className="font-normal lowercase" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>d</span>
+              <span className="font-normal lowercase" style={{ fontFamily: "'Clicker Script', cursive" }}>e</span>
+            </span>
+            <span className="inline-flex h-8 w-8 items-center justify-center border-2 border-[#111111] bg-[#ffd60a] text-[#111111] dark:border-[#f8f8f8] dark:bg-[#2f6ccf] dark:text-[#f8f8f8] sm:h-9 sm:w-9">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 11L8 6L11 10H13L16 6L19 11V17H5V11Z"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <circle cx="9.2" cy="13.4" r="1.05" fill="currentColor" />
+                <circle cx="14.8" cy="13.4" r="1.05" fill="currentColor" />
+              </svg>
+            </span>
           </a>
 
           <button
