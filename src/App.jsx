@@ -131,15 +131,16 @@ function App() {
               transition={{ duration: 0.45, ease: 'easeOut' }}
               className="mb-5 inline-block border-2 border-[#111111] bg-[#ffd60a] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] sm:text-sm"
             >
-              Cndd • Frontend Developer
+              Mon nom est...
             </motion.p>
 
             <motion.h1
               variants={popIn}
               transition={{ duration: 0.5, ease: 'easeOut' }}
-              className="max-w-3xl text-4xl font-black leading-[0.95] text-[#111111] sm:text-5xl md:text-6xl lg:text-7xl"
+              className="max-w-3xl text-4xl font-semibold leading-[0.95] tracking-[0.01em] text-[#111111] sm:text-5xl md:text-6xl lg:text-7xl"
+              style={{ fontFamily: "'Outfit', 'Space Grotesk', 'Segoe UI', sans-serif" }}
             >
-              Je cree des interfaces web nettes, rapides et memorables.
+              Candide Malale
             </motion.h1>
 
             <motion.p
@@ -147,9 +148,9 @@ function App() {
               transition={{ duration: 0.45, ease: 'easeOut' }}
               className="mt-5 max-w-2xl text-base leading-relaxed text-[#111111] sm:text-lg"
             >
-              Portfolio minimaliste style Neo-Brutalisme Pop: contraste fort,
-              blocs colores et experience utilisateur directe. Objectif: convertir
-              les visites en prises de contact.
+              Developpeur Frontend et UI/UX designer, je cree des experiences
+              web modernes, claires et impactantes pour des marques et des
+              produits ambitieux.
             </motion.p>
 
             <motion.div
