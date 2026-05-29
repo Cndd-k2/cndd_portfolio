@@ -137,8 +137,8 @@ function App() {
             <motion.h1
               variants={popIn}
               transition={{ duration: 0.5, ease: 'easeOut' }}
-              className="max-w-3xl text-4xl font-semibold leading-[0.95] tracking-[0.01em] text-[#111111] sm:text-5xl md:text-6xl lg:text-7xl"
-              style={{ fontFamily: "'Outfit', 'Space Grotesk', 'Segoe UI', sans-serif" }}
+              className="max-w-3xl text-4xl font-medium leading-[0.95] tracking-[-0.03em] text-[#111111] sm:text-5xl md:text-6xl lg:text-7xl"
+              style={{ fontFamily: "'Space Grotesk', 'Segoe UI', sans-serif" }}
             >
               Candide Malale
             </motion.h1>
