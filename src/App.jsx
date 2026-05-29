@@ -94,20 +94,20 @@ function App() {
       const result = await response.json()
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "L'envoi du message a echoue.")
+        throw new Error(result.message || "L'envoi du message a échoué.")
       }
 
       setSubmitState({
         loading: false,
         type: 'success',
-        message: 'Message envoye avec succes. Je te reponds vite.',
+        message: 'Message envoyé avec succès. Je te réponds vite.',
       })
       setFormData({ name: '', email: '', message: '' })
     } catch (error) {
       setSubmitState({
         loading: false,
         type: 'error',
-        message: error.message || "L'envoi du message a echoue.",
+        message: error.message || "L'envoi du message a échoué.",
       })
     }
   }
@@ -148,7 +148,7 @@ function App() {
               transition={{ duration: 0.45, ease: 'easeOut' }}
               className="mt-5 max-w-2xl text-base leading-relaxed text-[#111111] sm:text-lg"
             >
-              Developpeur Frontend et UI/UX designer, je cree des experiences
+              Développeur Frontend et UI/UX designer, je crée des expériences
               web modernes, claires et impactantes pour des marques et des
               produits ambitieux.
             </motion.p>
@@ -195,7 +195,7 @@ function App() {
             variants={popIn}
             transition={{ duration: 0.55, ease: 'easeOut' }}
             className="grid gap-4"
-            aria-label="Resume rapide"
+            aria-label="Résumé rapide"
           >
             <article className="border-[3px] border-[#111111] bg-[#ffd60a] p-4 shadow-[6px_6px_0_#111111]">
               <p className="text-xs font-bold uppercase tracking-[0.08em]">Role</p>
@@ -204,11 +204,11 @@ function App() {
 
             <article className="border-[3px] border-[#111111] bg-[#ff5d5d] p-4 shadow-[6px_6px_0_#111111]">
               <p className="text-xs font-bold uppercase tracking-[0.08em]">Focus</p>
-              <p className="mt-2 text-xl font-black">Performance, clarte, impact</p>
+              <p className="mt-2 text-xl font-black">Performance, clarté, impact</p>
             </article>
 
             <article className="border-[3px] border-[#111111] bg-[#3a86ff] p-4 shadow-[6px_6px_0_#111111]">
-              <p className="text-xs font-bold uppercase tracking-[0.08em]">Disponibilite</p>
+              <p className="text-xs font-bold uppercase tracking-[0.08em]">Disponibilité</p>
               <p className="mt-2 text-xl font-black">Freelance & CDI</p>
             </article>
           </motion.aside>
@@ -221,7 +221,7 @@ function App() {
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
         transition={{ staggerChildren: 0.1, delayChildren: 0.05 }}
-        aria-label="A propos"
+        aria-label="À propos"
         className="w-full border-4 border-[#111111] bg-[#fff9f0] p-6 shadow-[10px_10px_0_#111111] sm:p-8 md:p-10"
       >
         <motion.div
@@ -231,14 +231,14 @@ function App() {
         >
           <div>
             <p className="inline-block border-2 border-[#111111] bg-[#ffd60a] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] sm:text-sm">
-              A propos
+              À propos
             </p>
             <h2 className="mt-3 text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
               Je conçois des interfaces utiles, lisibles et distinctives.
             </h2>
           </div>
           <p className="max-w-md text-sm font-medium sm:text-base">
-            Une section unique pour comprendre qui je suis et les technologies que je maitrise.
+            Une section unique pour comprendre qui je suis et les technologies que je maîtrise.
           </p>
         </motion.div>
 
@@ -249,15 +249,15 @@ function App() {
             className="border-[3px] border-[#111111] bg-[#fff9f0] p-5 shadow-[7px_7px_0_#111111]"
           >
             <p className="text-base leading-relaxed sm:text-lg">
-              Je suis une creative passionnee par la communication, le digital
-              et les projets a impact humain. A travers le developpement web,
-              le design sur Figma et la redaction, j aime concevoir des
-              experiences a la fois esthetiques, claires et utiles.
+              Je suis une créative passionnée par la communication, le digital
+              et les projets à impact humain. À travers le développement web,
+              le design sur Figma et la rédaction, j'aime concevoir des
+              expériences à la fois esthétiques, claires et utiles.
             </p>
             <p className="mt-4 text-base leading-relaxed sm:text-lg">
-              Curieuse et polyvalente, j explore differentes facons de raconter
-              des idees, transmettre des emotions et creer des connexions
-              authentiques a travers le contenu et le visuel.
+              Curieuse et polyvalente, j'explore différentes façons de raconter
+              des idées, transmettre des émotions et créer des connexions
+              authentiques à travers le contenu et le visuel.
             </p>
           </motion.div>
 
@@ -267,7 +267,7 @@ function App() {
             className="grid gap-4"
           >
             <article className="border-[3px] border-[#111111] bg-[#3a86ff] p-4 shadow-[6px_6px_0_#111111]">
-              <p className="text-xs font-bold uppercase tracking-[0.08em]">Developpement</p>
+              <p className="text-xs font-bold uppercase tracking-[0.08em]">Développement</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">HTML/CSS</li>
                 <li className="border-2 border-[#111111] bg-[#fff9f0] px-2 py-1 text-xs font-bold">JavaScript</li>
@@ -296,7 +296,7 @@ function App() {
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
         transition={{ staggerChildren: 0.12, delayChildren: 0.05 }}
-        aria-label="Projets selectionnes"
+        aria-label="Projets sélectionnés"
         className="w-full border-4 border-[#111111] bg-[#fff9f0] p-6 shadow-[10px_10px_0_#111111] sm:p-8 md:p-10"
       >
         <motion.div
@@ -313,7 +313,7 @@ function App() {
             </h2>
           </div>
           <p className="max-w-md text-sm font-medium sm:text-base">
-            Selection de projets representatifs de mon approche: clarte, impact visuel et performance.
+            Sélection de projets représentatifs de mon approche: clarté, impact visuel et performance.
           </p>
         </motion.div>
 
@@ -381,10 +381,10 @@ function App() {
             Contact
           </p>
           <h2 className="mt-3 text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
-            Un projet en tete? Parlons-en.
+            Un projet en tête? Parlons-en.
           </h2>
           <p className="mt-3 max-w-2xl text-sm font-medium sm:text-base">
-            Decris ton besoin en quelques lignes pour que je te reponde rapidement.
+            Décris ton besoin en quelques lignes pour que je te réponde rapidement.
           </p>
         </motion.div>
 
