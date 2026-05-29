@@ -159,7 +159,7 @@ function App() {
               className="mt-8 flex flex-wrap gap-3"
             >
               <a
-                href="/cv-candide-malale.pdf"
+                href="/cv/CV_2026-05-29_Candide_Kihumba.pdf"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center border-2 border-[#111111] bg-[#ff5d5d] px-5 py-3 text-sm font-bold uppercase tracking-[0.06em] text-[#111111] transition-transform duration-150 hover:-translate-y-1"
