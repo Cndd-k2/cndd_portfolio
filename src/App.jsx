@@ -8,13 +8,13 @@ const popIn = {
 
 const projects = [
   {
-    title: 'Portfolio Freelance',
+    title: 'Sekisa ye lelo',
     summary:
-      'Landing page orientee conversion avec animations fluides et design system simple.',
-    stack: ['React', 'Tailwind', 'Framer Motion'],
+      'Une plateforme pour faire des dons à une œuvre de charité pour les enfants défavorisés.',
+    stack: ['Design UI/UX', 'Base de données', 'Projet de groupe'],
     color: 'bg-[#ffd60a]',
-    liveUrl: '#',
-    codeUrl: '#',
+    liveUrl: 'https://sekisa-biso-lelo-web-site.vercel.app',
+    codeUrl: 'https://www.figma.com/design/JzsO2TlOB4scTWwluJbEMi/sekisa-ye-lelo',
   },
   {
     title: 'Dashboard Produit',
